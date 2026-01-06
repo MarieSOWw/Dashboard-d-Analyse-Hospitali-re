@@ -1,0 +1,154 @@
+# 📊 Dashboard d'Analyse Hospitalière
+
+Application Dash interactive pour l'analyse et l'optimisation de la prise en charge des patients hospitaliers.
+
+## 🎯 Problématique
+
+**Comment améliorer la prise en charge des patients à l'hôpital en conciliant qualité des soins, durée d'hospitalisation et maîtrise des coûts, en tenant compte du profil des patients et des pathologies prises en charge ?**
+
+Ce dashboard répond à cette problématique en offrant une analyse visuelle et interactive des données hospitalières.
+
+## 📁 Structure du Projet
+
+```
+dash_app/
+├── app.py                  # Point d'entrée de l'application
+├── layout.py              # Structure visuelle du dashboard
+├── callbacks.py           # Logique interactive et filtres
+├── hospital_data.csv      # Données des patients
+├── assets/
+│   └── style.css         # Styles CSS personnalisés
+├── requirements.txt       # Dépendances Python
+└── README.md             # Ce fichier
+```
+
+## 🚀 Installation et Démarrage
+
+### 1. Prérequis
+- Python 3.8 ou supérieur
+- pip (gestionnaire de paquets Python)
+
+### 2. Installation des dépendances
+```bash
+cd dash_app
+pip install -r requirements.txt
+```
+
+### 3. Lancement de l'application
+```bash
+python app.py
+```
+
+L'application sera accessible à l'adresse : **http://127.0.0.1:8050/**
+
+## 📈 Fonctionnalités
+
+### 🔍 Filtres Interactifs
+- **Département** : Filtrer par service hospitalier (Cardiologie, Oncologie, etc.)
+- **Pathologie** : Sélectionner les maladies à analyser
+- **Type de Traitement** : Filtrer par type de soins
+- **Catégorie d'Âge** : Analyser par tranches d'âge (0-18, 19-35, 36-50, 51-65, 65+)
+
+### 📊 Statistiques Clés
+1. **Nombre de Patients Traités** - Volume d'activité
+2. **Durée Moyenne de Séjour** - Efficacité de prise en charge
+3. **Coût Moyen** - Maîtrise budgétaire
+4. **Coût par Jour** - Efficience économique
+
+### 📉 Visualisations Avancées
+
+#### 1. Évolution Temporelle
+- Suivi mensuel des admissions
+- Identification des tendances saisonnières
+
+#### 2. Analyse Départementale
+- Répartition des patients par service
+- Visualisation en donut pour une vue d'ensemble
+
+#### 3. Pathologies et Traitements
+- Distribution des maladies prises en charge
+- Matrice de corrélation traitements-pathologies
+
+#### 4. Analyse Économique
+- Coûts moyens par pathologie
+- Durées de séjour comparatives
+- Relation durée-coût par département
+
+#### 5. Profil Démographique
+- Distribution par âge et sexe
+- Analyse des catégories de patients
+
+#### 6. Heatmap Avancée
+- Corrélation entre départements et pathologies
+- Identification des combinaisons coûteuses
+
+## 🎨 Design et UX
+
+### Palette de Couleurs
+- **Bleu (#3498db)** : Navigation et éléments principaux
+- **Vert (#2ecc71)** : Indicateurs positifs
+- **Orange (#f39c12)** : Alertes et coûts
+- **Violet (#9b59b6)** : Éléments d'accentuation
+
+### Responsive Design
+- Adapté aux écrans desktop, tablette et mobile
+- Navigation optimisée sur tous les supports
+
+## 📊 Données Analysées
+
+Le dataset contient **500 patients** avec les informations suivantes :
+- Identifiant patient
+- Âge et sexe
+- Département hospitalier
+- Pathologie diagnostiquée
+- Durée de séjour (jours)
+- Coût total de prise en charge (€)
+- Dates d'admission et de sortie
+- Type de traitement appliqué
+
+## 💡 Insights et Recommandations
+
+Le dashboard permet d'identifier :
+1. **Les pathologies les plus coûteuses**
+2. **Les départements avec les séjours les plus longs**
+3. **Les corrélations entre âge, pathologie et coût**
+4. **Les tendances temporelles d'admissions**
+5. **L'efficience des différents traitements**
+
+## 🔧 Configuration Avancée
+
+### Modification du Port
+Dans `app.py`, ligne finale :
+```python
+app.run_server(debug=True, host='0.0.0.0', port=8050)
+```
+
+### Mode Production
+Pour un déploiement en production :
+```bash
+gunicorn app:server -b 0.0.0.0:8050
+```
+
+## 📝 Notes Techniques
+
+### Architecture
+- **Framework** : Dash (Plotly)
+- **Backend** : Flask
+- **Visualisation** : Plotly.js
+- **Styling** : CSS3 personnalisé
+
+### Performance
+- Utilisation de `dcc.Store` pour le cache des données filtrées
+- Callbacks optimisés pour minimiser les re-rendus
+- Chargement asynchrone des graphiques
+
+### Compatibilité
+- Testé sur Chrome, Firefox, Safari, Edge
+- Compatible Python 3.8+
+- Support multi-navigateurs
+
+## 🤝 Contribution
+
+Ce projet a été développé dans le cadre d'une analyse de données hospitalières.
+Développé avec ❤️ par l'équipe Data Analytics
+

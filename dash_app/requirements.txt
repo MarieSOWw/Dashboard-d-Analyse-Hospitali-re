@@ -1,0 +1,27 @@
+# Requirements pour l'application Dashboard Hospitalier
+# ======================================================
+# 
+# Ce fichier liste toutes les dépendances nécessaires pour exécuter
+# l'application d'analyse des données hospitalières.
+#
+# Installation:
+# pip install -r requirements.txt
+
+# Framework principal
+dash
+dash-core-components
+dash-html-components
+
+# Visualisation
+plotly
+
+# Manipulation de données
+pandas
+numpy
+
+# Serveur web
+Flask
+Werkzeug
+
+# Optionnel mais recommandé pour les performances
+gunicorn # Pour le déploiement en production
